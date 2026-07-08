@@ -24,11 +24,11 @@ def enable_reload(package='uxarray'):
         del sys.modules[key]
     return l
 
-def reload(package='uxarray', *, return_affected=False):
+def reload(package='uxarray_debug_utils', *, return_affected=False):
     """reloads the provided package and returns it.
     Similar to enable_reload(package); import package.
 
-    package: str or module
+    package: str or module, default 'uxarray_debug_utils'
         the package to reload. if module, use package.__name__.
     return_affected: bool, default False
         if True, return a tuple of (reloaded_package, list of all affected package names),
@@ -43,7 +43,7 @@ def reload(package='uxarray', *, return_affected=False):
 
     Thus, to use this method, you should instead assign the package to the result, for example:
         import uxarray_debug_utils as uu
-        ux = uu.reload()
+        uu = uu.reload()
 
         # or, to reload a different package
         import mypackage as myp

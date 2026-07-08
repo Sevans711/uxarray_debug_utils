@@ -5,6 +5,7 @@ Highly specific to uxarray.
 
 __version__ = "2026.7.0-dev"
 
+from .crs import projections
 from .utils import (
     enable_reload, reload,
     Sentinel, UNSET,

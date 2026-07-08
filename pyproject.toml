@@ -1,0 +1,18 @@
+[project]
+name = 'uxarray_debug_utils'
+description = 'tiny tools to help with debugging stuff in uxarray. Highly specific to uxarray.'
+dynamic = ["version"]
+license = {file = "LICENSE"}
+readme = "README.md"
+requires-python = ">=3.10"
+
+dependencies = [
+    'packaging',
+    'uxarray',
+]
+
+[project.optional-dependencies]
+all = ['uxarray[complete]']
+
+[project.urls]
+Source = 'https://github.com/Sevans711/uxarray_debug_utils'

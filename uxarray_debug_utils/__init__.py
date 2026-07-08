@@ -1,0 +1,14 @@
+"""
+Package purpose: tiny utils to help with debugging uxarray.
+Highly specific to uxarray.
+"""
+
+__version__ = "2026.7.0-dev"
+
+from .utils import (
+    enable_reload, reload,
+    Sentinel, UNSET,
+)
+from .versions import (
+    dependency_versions, versions, print_versions,
+)

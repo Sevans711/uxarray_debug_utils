@@ -10,6 +10,7 @@ dependencies = [
     'cartopy',
     'packaging',
     'uxarray',
+    'IPython',
 ]
 
 [project.optional-dependencies]

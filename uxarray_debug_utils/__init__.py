@@ -12,6 +12,7 @@ from .examples import (
 from .utils import (
     enable_reload, reload,
     Sentinel, UNSET,
+    printsource, displaysource,
 )
 from .versions import (
     dependency_versions, versions, print_versions,

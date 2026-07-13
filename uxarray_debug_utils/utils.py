@@ -5,6 +5,8 @@ import inspect
 import importlib
 import sys
 
+import IPython  # for display
+
 # ------- reload ------- #
 
 def enable_reload(package='uxarray'):
@@ -139,3 +141,41 @@ class Sentinel:
 
 
 UNSET = Sentinel("UNSET")
+
+
+# ------- pytools ------- #
+
+def printsource(obj, *, module=True, as_str=False):
+    '''prints source code for object (e.g. call this on a function or class).
+    module: bool
+        whether to also tell module & type info about this object.
+    as_str: bool
+        if True, return result as a string instead of printing it.
+    '''
+    result = ''
+    if module:
+        if inspect.ismodule(obj):
+            topline = f'module {obj.__name__}'
+        else:
+            mod = inspect.getmodule(obj)
+            if mod is None:
+                raise TypeError(f'inspect.getmodule(obj) is None, for obj with type={type(obj)}')
+            else:
+                mod = mod.__name__
+            topline = f'{type(obj).__name__} {obj.__name__!r} from module {mod}'
+        buffer = '-' * len(topline)  # line like "--------" of length len(topline)
+        result += '# ' + topline + '\n'
+        result += '# ' + buffer + '\n'
+    result += str(inspect.getsource(obj))
+    if as_str:
+        return result
+    else:
+        print(result)
+
+def displaysource(obj, *, module=True):
+    '''display sourcecode for obj, including syntax highlighting. See also: printsource.
+    module: bool
+        whether to also tell module & type info about this object.
+    '''
+    source = printsource(obj, module=module, as_str=True)
+    IPython.display.display(IPython.display.Code(source, language='python'))

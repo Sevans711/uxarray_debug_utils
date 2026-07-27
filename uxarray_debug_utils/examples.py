@@ -18,3 +18,5 @@ def meshfiles_path(*args):
 # aliases to meshfiles_path, to mimic uxarray autotests syntax
 gridpath = meshfiles_path
 datasetpath = meshfiles_path
+# another alias to meshfiles_path, for convenience
+datapath = meshfiles_path

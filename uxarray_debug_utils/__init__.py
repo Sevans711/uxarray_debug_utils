@@ -9,6 +9,7 @@ from .crs import projections
 from .examples import (
     meshfiles_path, gridpath, datasetpath, datapath,
 )
+from .profile import Profile
 from .utils import (
     enable_reload, reload,
     Sentinel, UNSET,

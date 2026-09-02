@@ -9,6 +9,7 @@ from .benchmarking import peak_allocated
 from .crs import projections
 from .examples import (
     meshfiles_path, gridpath, datasetpath, datapath,
+    tutorial_dss, tutorial_dss_sizes, tutorial_dss_keys,
 )
 from .profile import Profile
 from .utils import (

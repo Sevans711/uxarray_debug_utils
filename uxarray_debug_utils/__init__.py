@@ -5,6 +5,7 @@ Highly specific to uxarray.
 
 __version__ = "2026.7.0-dev"
 
+from .benchmarking import peak_allocated
 from .crs import projections
 from .examples import (
     meshfiles_path, gridpath, datasetpath, datapath,
